@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Job Search - دستیار کاریابی</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/img/pip.webp">
+</head>
+<body data-view="home">
+
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" data-view="home">
+      <img src="/img/pip.webp" alt="" class="brand-pip">
+      <span class="brand-txt"><b>AI Job Search</b><small>دستیار کاریابی</small></span>
+    </a>
+    <nav id="nav">
+      <a data-view="home" class="active">خانه</a>
+      <a data-view="jobs">فرصت‌ها <b class="cnt" id="nav-jobs"></b></a>
+      <a data-view="apps">درخواست‌ها <b class="cnt" id="nav-apps"></b></a>
+      <a data-view="search">جستجو</a>
+      <a data-view="auto">خودکارسازی</a>
+      <a data-view="runs">فعالیت‌ها <b class="cnt live" id="nav-runs"></b></a>
+      <a data-view="settings">تنظیمات</a>
+    </nav>
+    <div class="head-status">
+      <span id="side-sched" class="sched-chip"></span>
+      <div id="activity" class="pill idle">بیکار</div>
+    </div>
+  </div>
+</header>
+
+<div class="page-head">
+  <div class="wrap">
+    <h1 id="view-title">خانه</h1>
+    <p id="view-sub"></p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- HOME -->
+  <section id="view-home" class="view active">
+    <div class="hero">
+      <svg class="contours" viewBox="0 0 600 360" aria-hidden="true" preserveAspectRatio="xMinYMid slice">
+        <g fill="none" stroke="#2A9D8F" stroke-opacity=".13" stroke-width="1.3">
+          <ellipse cx="120" cy="90" rx="40" ry="28"/><ellipse cx="120" cy="90" rx="85" ry="60"/><ellipse cx="120" cy="90" rx="135" ry="98"/>
+          <ellipse cx="120" cy="90" rx="190" ry="140"/><ellipse cx="120" cy="90" rx="250" ry="185"/><ellipse cx="120" cy="90" rx="315" ry="235"/>
+          <ellipse cx="120" cy="90" rx="385" ry="290"/>
+        </g>
+        <path class="flight" d="M 470 300 C 400 310, 380 210, 300 205 S 220 140, 150 100" fill="none" stroke="#F4704F" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+        <g transform="translate(120 100)"><path d="M0 4 c-10-13-16-20-16-29 a16 16 0 0 1 32 0 c0 9-6 16-16 29z" fill="#F4704F"/><circle cx="0" cy="-25" r="6" fill="#fff"/></g>
+      </svg>
+      <img class="hero-pip" src="/brand/pip.gif" alt="Pip">
+      <div class="hero-txt">
+        <span class="eyebrow">جستجوی کار که روی کامپیوتر خودت اجرا می‌شود</span>
+        <h2>آگهی‌ها را پیدا کن، بسنج و با رزومهٔ اختصاصی اقدام کن.</h2>
+        <p>این برنامه آگهی‌های مرتبط را پیدا می‌کند، با پروفایلت می‌سنجد و برای بهترین‌ها رزومه و کاورلتر اختصاصی می‌سازد. ارسال نهایی همیشه با خودت است.</p>
+        <div class="cmd-line" id="hero-cmd"><span class="prompt">›</span><span id="hero-cmd-txt">/scrape</span><span class="caret"></span></div>
+        <div class="hero-cta">
+          <button class="cta" data-run="pipeline">اجرای کامل</button>
+          <button class="outline" data-run="collect">فقط جستجوی آگهی</button>
+          <button class="link-btn" data-goto="apply-new">رزومه برای یک آگهی مشخص ←</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="setup-box"></div>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="grid2">
+      <section class="card">
+        <div class="card-head"><h2>بهترین فرصت‌ها</h2><a class="more" data-goto="jobs">همه ←</a></div>
+        <div id="top-jobs" class="mini-list"></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>آخرین فعالیت‌ها</h2><a class="more" data-goto="runs">همه ←</a></div>
+        <div id="home-runs" class="mini-list"></div>
+      </section>
+    </div>
+
+    <section class="card how">
+      <h2>چطور کار می‌کند؟</h2>
+      <ol class="route">
+        <li><b>جستجو</b><span>آگهی‌ها از گوگل، سایت‌های کاریابی کشورهای هدف و منابع ریموت جمع می‌شوند.</span></li>
+        <li><b>امتیازدهی</b><span>Claude هر آگهی را می‌خواند و از ۰ تا ۱۰۰ با پروفایلت می‌سنجد.</span></li>
+        <li><b>رزومه و کاورلتر</b><span>برای بهترین‌ها نسخهٔ اختصاصی ساخته، بازبینی و PDF می‌شود.</span></li>
+        <li><b>ارسال و پیگیری</b><span>خودت می‌فرستی؛ وضعیت، مصاحبه و تقویم را اینجا دنبال کن.</span></li>
+      </ol>
+    </section>
+  </section>
+
+  <!-- JOBS -->
+  <section id="view-jobs" class="view">
+    <div class="toolbar">
+      <div class="chips" id="job-filter">
+        <button data-f="top" class="on">پیشنهادهای برتر</button>
+        <button data-f="ranked">همهٔ امتیازدارها</button>
+        <button data-f="new">بدون امتیاز</button>
+        <button data-f="all">همه</button>
+        <button data-f="closed">منقضی / رد / مخفی</button>
+      </div>
+      <div class="row-btns">
+        <input type="search" id="job-search" placeholder="جستجو در عنوان، شرکت، شهر…">
+        <button data-run="rank">امتیازدهی آگهی‌های تازه</button>
+      </div>
+    </div>
+    <div id="job-list" class="job-list"></div>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section id="view-apps" class="view">
+    <div class="card" id="apply-new">
+      <h2>رزومه و کاورلتر برای یک آگهی مشخص</h2>
+      <p class="muted">لینک آگهی را بگذار. اگر سایت اجازهٔ خواندن نمی‌دهد، متن کامل آگهی را بچسبان. ارزیابی، پیش‌نویس، بازبینی و ساخت PDF خودکار انجام می‌شود و هیچ‌چیز ارسال نمی‌شود.</p>
+      <div class="row">
+        <input type="url" id="apply-url" placeholder="https://..." dir="ltr">
+        <button class="primary" id="apply-go">شروع</button>
+      </div>
+      <details class="paste"><summary>یا متن آگهی را بچسبان</summary>
+        <textarea id="apply-text" rows="6" dir="auto" placeholder="متن کامل آگهی…"></textarea>
+      </details>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="app-filter">
+        <button data-f="open" class="on">باز</button>
+        <button data-f="drafted">پیش‌نویس (ارسال‌نشده)</button>
+        <button data-f="all">همه</button>
+      </div>
+      <div class="row-btns">
+        <button data-run="followup">پیش‌نویس ایمیل پیگیری</button>
+        <button data-run="report">گزارش نموداری</button>
+      </div>
+    </div>
+    <div id="app-list"></div>
+  </section>
+
+  <!-- SEARCH -->
+  <section id="view-search" class="view">
+    <div class="search-layout">
+      <div>
+        <section class="card">
+          <h2><span class="num">۱</span> چه کاری؟</h2>
+          <div class="field"><label>عنوان‌های شغلی یا کلیدواژه‌ها</label>
+            <div class="tags" data-tags="keywords"><input type="text" placeholder="مثلاً Data Scientist و Enter بزن" dir="auto"></div>
+            <small>به زبانی بنویس که آگهی‌ها به آن نوشته می‌شوند. برای سایت‌های ایرانی عنوان فارسی هم اضافه کن (مثلاً «تحلیلگر داده»). هر عنوان جداگانه جستجو می‌شود.</small></div>
+          <div class="field"><label>کلمه‌هایی که نباید در عنوان باشند</label>
+            <div class="tags" data-tags="exclude"><input type="text" placeholder="مثلاً intern، کارآموز" dir="auto"></div></div>
+          <div class="grid3">
+            <div class="field"><label>سطح</label><div class="chips toggles" id="s-seniority"></div><small>هیچ‌کدام = همه</small></div>
+            <div class="field"><label>نوع همکاری</label><div class="chips toggles" id="s-job_types"></div></div>
+            <div class="field"><label>نحوهٔ کار</label><div class="chips toggles" id="s-work_modes"></div></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="num">۲</span> کجا؟</h2>
+          <div class="field"><label>کشورهای هدف</label><div class="chips toggles countries" id="s-countries"></div></div>
+          <label class="check"><input type="checkbox" id="s-remote_anywhere"><span>کارهای دورکاری از هر جای دنیا هم پیدا کن</span></label>
+          <div class="field"><label>شهرها (اختیاری)</label><input type="text" id="s-cities" dir="auto" placeholder="مثلاً Berlin یا تهران"><small>اگر خالی باشد، کل کشور جستجو می‌شود.</small></div>
+        </section>
+
+        <section class="card">
+          <h2><span class="num">۳</span> کجا بگردد؟</h2>
+          <div class="source">
+            <label class="switch"><input type="checkbox" id="s-source_serper"><span></span>گوگل (از طریق Serper)</label>
+            <p class="muted small">گسترده‌ترین منبع: سایت‌های کاریابی هر کشور، صفحه‌های استخدام شرکت‌ها و LinkedIn. هر جستجو یک واحد از اعتبار Serper مصرف می‌کند.</p>
+            <div class="row"><input type="password" id="s-serper-key" dir="ltr" placeholder="کلید API از serper.dev" autocomplete="off"><button id="s-serper-test">تست کلید</button></div>
+            <div id="s-serper-res" class="small"></div>
+            <div class="field"><label>در گوگل کجاها را بگردد؟</label><div id="s-site_groups" class="groups"></div></div>
+            <div class="field"><label>سایت‌های دلخواه دیگر</label>
+              <div class="tags" data-tags="custom_sites"><input type="text" placeholder="مثلاً careers.google.com" dir="ltr"></div></div>
+          </div>
+          <div class="source">
+            <label class="switch"><input type="checkbox" id="s-source_himalayas"><span></span>Himalayas (کارهای ریموت)</label>
+            <p class="muted small">API رایگان و بدون کلید. فقط برای کارهای دورکاری. آگهی‌ها با لینک خود <a href="https://himalayas.app" target="_blank" rel="noopener noreferrer">himalayas.app</a> ثبت می‌شوند.</p>
+          </div>
+          <div class="source">
+            <label class="switch"><input type="checkbox" id="s-source_arbeitnow"><span></span>Arbeitnow (آلمان و اروپا)</label>
+            <p class="muted small">API رایگان، با تمرکز روی آگهی‌های انگلیسی‌زبان در آلمان. وقتی آلمان یا دورکاری انتخاب شده باشد، استفاده می‌شود.</p>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2><span class="num">۴</span> جزئیات</h2>
+          <div class="grid3">
+            <div class="field"><label>تازگی آگهی</label><select id="s-max_age"></select></div>
+            <div class="field"><label>نتایج هر جستجو</label><select id="s-results_per_query"><option value="10">۱۰</option><option value="20">۲۰</option><option value="30">۳۰</option></select></div>
+            <div class="field"><label>زبان نتایج گوگل</label>
+              <select id="s-language"><option value="">خودکار (بر اساس کشور)</option><option value="en">English</option><option value="fa">فارسی</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="nl">Nederlands</option><option value="tr">Türkçe</option><option value="ar">العربية</option></select></div>
+            <div class="field"><label>حداکثر جستجوی گوگل در هر اجرا</label><input type="number" id="s-max_queries" min="1" max="200"></div>
+            <div class="field"><label>حداکثر آگهی تازه در هر اجرا</label><input type="number" id="s-max_new_per_run" min="5" max="500"></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="search-side">
+        <div class="card sticky">
+          <h2>خلاصه</h2>
+          <div id="s-summary"></div>
+          <div class="btns col">
+            <button class="primary" id="s-save">ذخیره</button>
+            <button class="cta" id="s-save-run">ذخیره و جستجوی الان</button>
+          </div>
+          <details class="paste"><summary>نمونهٔ جستجوهای گوگل</summary><ul id="s-sample" class="sample"></ul></details>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RUNS -->
+  <section id="view-runs" class="view">
+    <div class="runs-layout">
+      <div class="card runs-col"><div id="run-list"></div></div>
+      <div class="card run-detail" id="run-detail"><p class="muted">یک مورد را از فهرست انتخاب کن.</p></div>
+    </div>
+  </section>
+
+  <!-- AUTOMATION -->
+  <section id="view-auto" class="view">
+    <div class="card hero-auto" id="auto-hero"></div>
+    <div class="grid2">
+      <div class="card">
+        <h2>برنامهٔ زمانی</h2>
+        <label class="switch"><input type="checkbox" id="c-schedule_enabled"><span></span>کار خودکار شبانه‌روزی روشن باشد</label>
+        <div class="field"><label>هر چند ساعت یک‌بار؟</label>
+          <select id="c-interval_hours">
+            <option value="2">هر ۲ ساعت</option><option value="4">هر ۴ ساعت</option>
+            <option value="6">هر ۶ ساعت</option><option value="8">هر ۸ ساعت (پیشنهادی)</option>
+            <option value="12">هر ۱۲ ساعت</option><option value="24">روزی یک‌بار</option>
+          </select>
+          <small>جمع‌آوری آگهی تقریباً هزینه‌ای ندارد. امتیازدهی و ساخت رزومه از سهمیهٔ هوش مصنوعی مصرف می‌کنند.</small>
+        </div>
+        <h3>در هر اجرا چه کند؟</h3>
+        <label class="check"><input type="checkbox" id="c-step_collect"><span>جمع‌آوری آگهی از منابع صفحهٔ «جستجو» (بدون هوش مصنوعی)</span></label>
+        <label class="check"><input type="checkbox" id="c-step_scrape"><span>جستجوی هوشمند Claude <code>/scrape</code> · کندتر و پرمصرف‌تر؛ مناسب وقتی پورتال نصب کرده‌ای</span></label>
+        <label class="check"><input type="checkbox" id="c-step_rank"><span>امتیازدهی آگهی‌های تازه <code>/rank</code></span></label>
+        <label class="check"><input type="checkbox" id="c-step_auto_apply"><span>ساخت خودکار رزومه و کاورلتر برای بهترین‌ها <code>/apply</code></span></label>
+        <div class="field inline"><label>حداقل امتیاز برای ساخت رزومه</label><input type="number" id="c-auto_apply_threshold" min="0" max="100"></div>
+        <div class="field inline"><label>حداکثر رزومه در هر اجرا</label><input type="number" id="c-auto_apply_max" min="0" max="10"></div>
+        <div class="field inline"><label>تعداد آگهی برای امتیازدهی در هر اجرا</label><input type="number" id="c-rank_limit" min="1" max="50"></div>
+        <div class="btns"><button class="primary" id="save-auto">ذخیره</button><button id="run-now">همین الان اجرا کن</button></div>
+      </div>
+      <div class="card">
+        <h2>خبرم کن (تلگرام)</h2>
+        <p class="muted">اختیاری. وقتی آگهی خیلی مناسب پیدا شد یا رزومه‌ای آماده شد، به تلگرامت پیام می‌دهد. با <span dir="ltr">@BotFather</span> یک بات بساز و توکنش را اینجا بگذار. بعد به بات پیام بده و Chat ID خودت را وارد کن (مثلاً از <span dir="ltr">@userinfobot</span>).</p>
+        <div class="field"><label>توکن بات</label><input type="password" id="c-telegram_token" dir="ltr" autocomplete="off"></div>
+        <div class="field"><label>Chat ID</label><input type="text" id="c-telegram_chat_id" dir="ltr"></div>
+        <div class="field inline"><label>حداقل امتیاز برای اعلان</label><input type="number" id="c-notify_min_score" min="0" max="100"></div>
+        <div class="btns"><button class="primary" id="save-tg">ذخیره</button><button id="test-tg">پیام آزمایشی</button></div>
+        <hr>
+        <h2>۲۴ ساعته روشن ماندن</h2>
+        <ol class="steps">
+          <li><code>install-autostart.bat</code> را در پوشهٔ dashboard اجرا کن تا برنامه با هر بار روشن شدن ویندوز، در پس‌زمینه بالا بیاید.</li>
+          <li>نگذار کامپیوتر به خواب برود: <b>Settings ← System ← Power</b> و Sleep را روی Never بگذار.</li>
+          <li>اینترنت (و اگر لازم است VPN) باید وصل بماند.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" class="view">
+    <div class="card" id="prov-card">
+      <h2>سرویس‌دهندهٔ هوش مصنوعی</h2>
+      <p class="muted">مشخص کن Claude Code از کدام سرویس و با کدام توکن کار کند: اشتراک خود Claude، کلید API آنتروپیک، یا سرویس‌هایی مثل لیارا و OpenRouter.</p>
+      <div id="prov-list"></div>
+      <div class="btns"><button class="primary" id="prov-add">+ افزودن سرویس‌دهنده</button></div>
+      <div id="prov-form" class="prov-form" hidden>
+        <h3 id="pf-title">سرویس‌دهندهٔ جدید</h3>
+        <div class="chips" id="pf-presets">
+          <button data-preset="liara">لیارا</button>
+          <button data-preset="openrouter">OpenRouter</button>
+          <button data-preset="anthropic">Anthropic API</button>
+          <button data-preset="openai">سفارشی - سازگار با OpenAI</button>
+          <button data-preset="anthropic-compat">سفارشی - سازگار با Anthropic</button>
+        </div>
+        <div class="grid3">
+          <div class="field"><label>نام</label><input type="text" id="pf-name" dir="auto" placeholder="مثلاً لیارا"></div>
+          <div class="field"><label>نوع API</label>
+            <select id="pf-kind">
+              <option value="openai">سازگار با OpenAI (لیارا، OpenRouter، …)</option>
+              <option value="anthropic">سازگار با Anthropic (خود Anthropic یا gateway)</option>
+            </select></div>
+          <div class="field"><label>کلید API (توکن)</label><input type="password" id="pf-key" dir="ltr" autocomplete="off" placeholder="sk-..."></div>
+        </div>
+        <div class="field"><label>آدرس پایه (Base URL)</label><input type="url" id="pf-base" dir="ltr" placeholder="https://..."><small id="pf-base-hint"></small></div>
+        <div class="grid3">
+          <div class="field"><label>مدل اصلی</label><input type="text" id="pf-model" dir="ltr" list="pf-models" placeholder="مثلاً anthropic/claude-sonnet-4.5"></div>
+          <div class="field"><label>مدل سبک و ارزان (اختیاری)</label><input type="text" id="pf-small" dir="ltr" list="pf-models" placeholder="خالی = مدل اصلی"></div>
+          <div class="field"><label>سقف توکن خروجی (اختیاری)</label><input type="number" id="pf-max" min="0" max="200000" placeholder="مثلاً 16000"></div>
+        </div>
+        <datalist id="pf-models"></datalist>
+        <details class="paste"><summary>تنظیمات بیشتر</summary>
+          <div class="grid3">
+            <div class="field" id="pf-auth-wrap"><label>روش ارسال کلید</label>
+              <select id="pf-auth"><option value="bearer">Authorization: Bearer (بیشتر gatewayها)</option><option value="x-api-key">x-api-key (خود Anthropic)</option></select></div>
+          </div>
+          <div class="field"><label>هدرهای اضافه (هر خط: Name: value)</label><textarea id="pf-headers" rows="2" dir="ltr"></textarea></div>
+        </details>
+        <div id="pf-note" class="note"></div>
+        <div class="btns">
+          <button id="pf-models-btn">دریافت فهرست مدل‌ها</button>
+          <button id="pf-test">تست اتصال</button>
+          <button class="primary" id="pf-save">ذخیره و فعال‌سازی</button>
+          <button class="ghost" id="pf-cancel">انصراف</button>
+        </div>
+        <div id="pf-result" class="small"></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>وضعیت سیستم</h2>
+        <div id="checks"></div>
+        <div class="btns"><button id="recheck">بررسی دوباره</button></div>
+      </div>
+      <div class="card">
+        <h2>کار با Claude در ترمینال</h2>
+        <p class="muted">بعضی کارها گفت‌وگومحورند و باید خودت جواب بدهی، مثل ساخت پروفایل. این دکمه‌ها یک پنجرهٔ ترمینال در پوشهٔ پروژه باز می‌کنند.</p>
+        <div class="term-btns">
+          <button data-term="setup">ساخت پروفایل (<code>/setup</code>)</button>
+          <button data-term="expand">تکمیل مهارت‌ها (<code>/expand</code>)</button>
+          <button data-term="add-portal">افزودن سایت کاریابی (<code>/add-portal</code>)</button>
+          <button data-term="upskill">برنامهٔ یادگیری (<code>/upskill</code>)</button>
+          <button data-term="claude">Claude خالی</button>
+        </div>
+        <div id="term-out" class="muted small"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>تنظیمات پیشرفته</h2>
+      <div class="grid3">
+        <div class="field"><label>حالت مجوز ابزارها</label>
+          <select id="c-permission_mode">
+            <option value="acceptEdits">acceptEdits - فقط ابزارهای لازم این پروژه (پیشنهادی)</option>
+            <option value="auto">auto - یک طبقه‌بند هر کار را بررسی می‌کند</option>
+            <option value="dontAsk">dontAsk - سخت‌گیرانه‌ترین</option>
+          </select></div>
+        <div class="field"><label>جایگزینی مدل (معمولاً خالی)</label><input type="text" id="c-model" dir="ltr" placeholder="sonnet / opus / …"></div>
+        <div class="field"><label>سقف هزینه برای هر اجرا (دلار، اختیاری)</label><input type="text" id="c-max_budget_usd" dir="ltr" placeholder="مثلاً 3"></div>
+        <div class="field"><label>زبان گزارش‌ها</label>
+          <select id="c-report_language"><option value="fa">فارسی</option><option value="en">English</option></select></div>
+        <div class="field"><label>حداکثر زمان هر اجرا (دقیقه)</label><input type="number" id="c-run_timeout_minutes" min="10" max="600"></div>
+        <div class="field"><label>مسیر claude (اگر خودکار پیدا نشد)</label><input type="text" id="c-claude_path" dir="ltr" placeholder="C:\Users\...\.local\bin\claude.exe"></div>
+      </div>
+      <div class="field"><label>ابزارهای مجاز اضافه (هر خط یکی، مثل <code dir="ltr">Bash(tlmgr install *)</code>)</label>
+        <textarea id="c-extra_allowed_tools" rows="3" dir="ltr"></textarea></div>
+      <div class="field"><label>دستور دلخواه برای Claude (اجرای بدون نظارت)</label>
+        <div class="row"><input type="text" id="custom-prompt" dir="auto" placeholder="مثلاً: /scrape health یا /rank --all"><button id="custom-go">اجرا</button></div></div>
+      <div class="btns"><button class="primary" id="save-settings">ذخیرهٔ تنظیمات</button></div>
+      <p class="muted small" id="paths"></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">ساخته‌شده روی <a href="https://github.com/ai-job-search-dev/ai-job-search" target="_blank" rel="noopener noreferrer">AI Job Search</a> و Claude Code. پروفایلت، فایل‌هایت، کامپیوتر خودت.</div>
+</footer>
+<div id="toasts"></div>
+<script src="/app.js"></script>
+</body>
+</html>
